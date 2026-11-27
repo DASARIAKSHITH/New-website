@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="DailyNews — Global, National, Student Exams, GTA 6, and Major Release news simplified in real time.">
+    <title>DailyNews | Live Updates &amp; Spotlight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css?v=6">
+</head>
+<body>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+    <div class="background-animation" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <a href="#top" class="logo" aria-label="DailyNews Home">
+                <span class="live-dot" aria-hidden="true"></span>Daily<span>News</span>
+            </a>
+            <div class="nav-links" aria-label="Quick sections">
+                <a href="#spotlight-section" class="nav-jump-btn">
+                    <span class="spark-dot" aria-hidden="true"></span>Interesting
+                </a>
+                <a href="#headlines-section" class="nav-jump-btn">Headlines</a>
+            </div>
+            <div class="nav-right">
+                <span id="story-count" class="story-count">Loading...</span>
+                <span id="last-updated">Updating...</span>
+                <button type="button" id="refresh-btn" class="refresh-btn" aria-label="Refresh all news">
+                    <span class="refresh-icon" aria-hidden="true">↻</span>
+                    <span class="refresh-label">Refresh</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="top" class="dashboard-container">
+        <!-- Separate Spotlight Section for Students, Exams, GTA 6, Doomsday & Releases -->
+        <section id="spotlight-section" class="spotlight-section" aria-labelledby="spotlight-heading">
+            <div class="spotlight-header">
+                <div class="spotlight-title-wrap">
+                    <span class="spotlight-kicker">
+                        <span class="kicker-pulse" aria-hidden="true"></span>
+                        Curated For You
+                    </span>
+                    <h2 id="spotlight-heading" class="spotlight-heading">Interesting &amp; Trending</h2>
+                    <p class="spotlight-subtitle">Explore student exam updates, gaming &amp; movie releases, tech breakthroughs, and major rule changes.</p>
+                </div>
+                <div class="spotlight-tabs" role="group" aria-label="Interesting news topics">
+                    <button type="button" class="spot-tab active" data-topic="all" aria-pressed="true">✨ All Interesting</button>
+                    <button type="button" class="spot-tab" data-topic="exams" aria-pressed="false">🎓 Exams &amp; Careers</button>
+                    <button type="button" class="spot-tab" data-topic="entertainment" aria-pressed="false">🎮 Gaming &amp; Movies</button>
+                    <button type="button" class="spot-tab" data-topic="tech" aria-pressed="false">🚀 Tech, AI &amp; Space</button>
+                    <button type="button" class="spot-tab" data-topic="changes" aria-pressed="false">⚡ Big Changes</button>
+                </div>
+            </div>
+
+            <div id="spotlight-grid" class="spotlight-grid" aria-live="polite">
+                <!-- Spotlight Cards Injected Here -->
+            </div>
+        </section>
+
+        <!-- Main Headlines Section -->
+        <section id="headlines-section" aria-labelledby="section-title">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <div class="header-text">
+                        <h1 id="section-title">Top Headlines</h1>
+                        <p id="section-desc">Global, National, and Local stories simplified for you.</p>
+                    </div>
+                    <div class="search-container">
+                        <form id="search-form" class="search-form" role="search">
+                            <input type="search" id="search-input" class="search-input" placeholder="Search news (e.g. Exams, Gaming, Tech...)" aria-label="Search news" required>
+                            <button type="submit" class="search-btn" aria-label="Submit search">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </button>
+                        </form>
+                        <div class="quick-search-hints" aria-label="Suggested quick searches">
+                            <span class="hint-label">Try:</span>
+                            <button type="button" class="hint-chip" data-query="CBSE JEE NEET">Exams</button>
+                            <button type="button" class="hint-chip" data-query="Gaming releases">Gaming</button>
+                            <button type="button" class="hint-chip" data-query="Upcoming movies OTT">Movies</button>
+                            <button type="button" class="hint-chip" data-query="AI Tech Space">Tech &amp; AI</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-pills" role="group" aria-label="News categories">
+                    <button type="button" class="pill active" data-category="top" aria-pressed="true">Top Headlines</button>
+                    <button type="button" class="pill" data-category="global" aria-pressed="false">Global</button>
+                    <button type="button" class="pill" data-category="national" aria-pressed="false">National</button>
+                    <button type="button" class="pill" data-category="search" data-query="Telangana" aria-pressed="false">Telangana</button>
+                </div>
+                <div class="category-pills sub-pills" id="district-pills" role="group" aria-label="Local district news">
+                    <span class="sub-pills-label">Local:</span>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Hyderabad" aria-pressed="false">Hyderabad</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Warangal" aria-pressed="false">Warangal</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Nizamabad" aria-pressed="false">Nizamabad</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Karimnagar" aria-pressed="false">Karimnagar</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Khammam" aria-pressed="false">Khammam</button>
+                </div>
+            </header>
+
+            <div id="news-grid" class="news-grid" aria-live="polite" aria-label="News stories">
+                <!-- News Cards Injected Here -->
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js?v=7" defer></script>
+</body>
+</html>
