@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="DailyNews — Global, National, Student Exams, GTA 6, and Major Release news simplified in real time.">
+    <meta name="description"
+        content="DailyNews — Global, National, Student Exams, GTA 6, and Major Release news simplified in real time.">
     <title>DailyNews | Live Updates &amp; Spotlight</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://s4.anilist.co" crossorigin>
+    <link rel="dns-prefetch" href="https://graphql.anilist.co">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="dashboard.css?v=6">
+    <link rel="stylesheet" href="dashboard.css?v=7">
 </head>
+
 <body>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
@@ -28,6 +33,9 @@
             <div class="nav-links" aria-label="Quick sections">
                 <a href="#spotlight-section" class="nav-jump-btn">
                     <span class="spark-dot" aria-hidden="true"></span>Interesting
+                </a>
+                <a href="#anime-section" class="nav-jump-btn is-anime">
+                    <span class="anime-dot" aria-hidden="true"></span>Anime
                 </a>
                 <a href="#headlines-section" class="nav-jump-btn">Headlines</a>
             </div>
@@ -52,19 +60,80 @@
                         Curated For You
                     </span>
                     <h2 id="spotlight-heading" class="spotlight-heading">Interesting &amp; Trending</h2>
-                    <p class="spotlight-subtitle">Explore student exam updates, gaming &amp; movie releases, tech breakthroughs, and major rule changes.</p>
+                    <p class="spotlight-subtitle">Explore student exam updates, gaming &amp; movie releases, tech
+                        breakthroughs, and major rule changes.</p>
                 </div>
                 <div class="spotlight-tabs" role="group" aria-label="Interesting news topics">
-                    <button type="button" class="spot-tab active" data-topic="all" aria-pressed="true">✨ All Interesting</button>
-                    <button type="button" class="spot-tab" data-topic="exams" aria-pressed="false">🎓 Exams &amp; Careers</button>
-                    <button type="button" class="spot-tab" data-topic="entertainment" aria-pressed="false">🎮 Gaming &amp; Movies</button>
-                    <button type="button" class="spot-tab" data-topic="tech" aria-pressed="false">🚀 Tech, AI &amp; Space</button>
-                    <button type="button" class="spot-tab" data-topic="changes" aria-pressed="false">⚡ Big Changes</button>
+                    <button type="button" class="spot-tab active" data-topic="all" aria-pressed="true">✨ All
+                        Interesting</button>
+                    <button type="button" class="spot-tab" data-topic="exams" aria-pressed="false">🎓 Exams &amp;
+                        Careers</button>
+                    <button type="button" class="spot-tab" data-topic="entertainment" aria-pressed="false">🎮 Gaming
+                        &amp; Movies</button>
+                    <button type="button" class="spot-tab" data-topic="tech" aria-pressed="false">🚀 Tech, AI &amp;
+                        Space</button>
+                    <button type="button" class="spot-tab" data-topic="changes" aria-pressed="false">⚡ Big
+                        Changes</button>
                 </div>
             </div>
 
             <div id="spotlight-grid" class="spotlight-grid" aria-live="polite">
                 <!-- Spotlight Cards Injected Here -->
+            </div>
+        </section>
+
+        <!-- Dedicated Live Anime Section (AniList & Anime News Network) -->
+        <section id="anime-section" class="anime-section" aria-labelledby="anime-heading">
+            <div class="anime-header">
+                <div class="anime-header-top">
+                    <div class="anime-title-wrap">
+                        <span class="anime-kicker">
+                            <span class="anime-pulse" aria-hidden="true"></span>
+                            Live Anime Hub &bull; AniList &amp; ANN
+                        </span>
+                        <h2 id="anime-heading" class="anime-heading">Anime Radar</h2>
+                        <p class="anime-subtitle">Real-time scores, airing episode countdowns, upcoming seasons, and
+                            anime industry news.</p>
+                    </div>
+                    <div class="anime-search-wrap">
+                        <form id="anime-search-form" class="anime-search-form" role="search">
+                            <input type="search" id="anime-search-input" class="anime-search-input"
+                                placeholder="Search anime (e.g. Solo Leveling, Frieren...)" aria-label="Search anime"
+                                required>
+                            <button type="submit" class="anime-search-btn" aria-label="Search anime">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.3-4.3"></path>
+                                </svg>
+                            </button>
+                        </form>
+                        <div class="anime-quick-chips" aria-label="Popular anime searches">
+                            <span class="hint-label">Hot:</span>
+                            <button type="button" class="anime-chip" data-anime-query="One Piece">One Piece</button>
+                            <button type="button" class="anime-chip" data-anime-query="Frieren">Frieren</button>
+                            <button type="button" class="anime-chip" data-anime-query="Solo Leveling">Solo
+                                Leveling</button>
+                            <button type="button" class="anime-chip" data-anime-query="Jujutsu Kaisen">Jujutsu
+                                Kaisen</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="anime-tabs" role="group" aria-label="Anime categories">
+                    <button type="button" class="anime-tab active" data-mode="trending" aria-pressed="true">🔥
+                        Trending</button>
+                    <button type="button" class="anime-tab" data-mode="airing" aria-pressed="false">📺 Airing &amp;
+                        Countdown</button>
+                    <button type="button" class="anime-tab" data-mode="upcoming" aria-pressed="false">🗓️
+                        Upcoming</button>
+                    <button type="button" class="anime-tab" data-mode="top" aria-pressed="false">🏆 Top Rated</button>
+                    <button type="button" class="anime-tab" data-mode="news" aria-pressed="false">📰 Anime News</button>
+                </div>
+            </div>
+
+            <div id="anime-grid" class="anime-grid" aria-live="polite" aria-label="Anime list">
+                <!-- Anime Cards Injected Here -->
             </div>
         </section>
 
@@ -78,9 +147,13 @@
                     </div>
                     <div class="search-container">
                         <form id="search-form" class="search-form" role="search">
-                            <input type="search" id="search-input" class="search-input" placeholder="Search news (e.g. Exams, Gaming, Tech...)" aria-label="Search news" required>
+                            <input type="search" id="search-input" class="search-input"
+                                placeholder="Search news (e.g. Exams, Gaming, Tech...)" aria-label="Search news"
+                                required>
                             <button type="submit" class="search-btn" aria-label="Submit search">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
                                     <circle cx="11" cy="11" r="8"></circle>
                                     <path d="m21 21-4.3-4.3"></path>
                                 </svg>
@@ -96,18 +169,25 @@
                     </div>
                 </div>
                 <div class="category-pills" role="group" aria-label="News categories">
-                    <button type="button" class="pill active" data-category="top" aria-pressed="true">Top Headlines</button>
+                    <button type="button" class="pill active" data-category="top" aria-pressed="true">Top
+                        Headlines</button>
                     <button type="button" class="pill" data-category="global" aria-pressed="false">Global</button>
                     <button type="button" class="pill" data-category="national" aria-pressed="false">National</button>
-                    <button type="button" class="pill" data-category="search" data-query="Telangana" aria-pressed="false">Telangana</button>
+                    <button type="button" class="pill" data-category="search" data-query="Telangana"
+                        aria-pressed="false">Telangana</button>
                 </div>
                 <div class="category-pills sub-pills" id="district-pills" role="group" aria-label="Local district news">
                     <span class="sub-pills-label">Local:</span>
-                    <button type="button" class="pill sub-pill" data-category="search" data-query="Hyderabad" aria-pressed="false">Hyderabad</button>
-                    <button type="button" class="pill sub-pill" data-category="search" data-query="Warangal" aria-pressed="false">Warangal</button>
-                    <button type="button" class="pill sub-pill" data-category="search" data-query="Nizamabad" aria-pressed="false">Nizamabad</button>
-                    <button type="button" class="pill sub-pill" data-category="search" data-query="Karimnagar" aria-pressed="false">Karimnagar</button>
-                    <button type="button" class="pill sub-pill" data-category="search" data-query="Khammam" aria-pressed="false">Khammam</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Hyderabad"
+                        aria-pressed="false">Hyderabad</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Warangal"
+                        aria-pressed="false">Warangal</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Nizamabad"
+                        aria-pressed="false">Nizamabad</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Karimnagar"
+                        aria-pressed="false">Karimnagar</button>
+                    <button type="button" class="pill sub-pill" data-category="search" data-query="Khammam"
+                        aria-pressed="false">Khammam</button>
                 </div>
             </header>
 
@@ -117,6 +197,7 @@
         </section>
     </main>
 
-    <script src="dashboard.js?v=7" defer></script>
+    <script src="dashboard.js?v=8" defer></script>
 </body>
+
 </html>
